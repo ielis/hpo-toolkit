@@ -1,15 +1,16 @@
 import pytest
 
 import hpotk
-from hpotk.constants.hpo.base import PHENOTYPIC_ABNORMALITY, MODE_OF_INHERITANCE
-from hpotk.constants.hpo.frequency import parse_hpo_frequency
+from hpotk.constants.hpo.base import MODE_OF_INHERITANCE, PHENOTYPIC_ABNORMALITY
 from hpotk.constants.hpo.frequency import (
     EXCLUDED,
-    VERY_RARE,
-    OCCASIONAL,
     FREQUENT,
-    VERY_FREQUENT,
     OBLIGATE,
+    OCCASIONAL,
+    VERY_FREQUENT,
+    VERY_RARE,
+    HpoFrequency,
+    parse_hpo_frequency,
 )
 
 
@@ -29,6 +30,11 @@ class TestHpoFrequency:
         assert FREQUENT.value == "HP:0040282"
         assert VERY_FREQUENT.value == "HP:0040281"
         assert OBLIGATE.value == "HP:0040280"
+
+    def test_explodes_on_non_freq_term(self):
+        with pytest.raises(ValueError) as e:
+            HpoFrequency(MODE_OF_INHERITANCE, 0.01, 0.04)
+        assert e.value.args == ("Unknown frequency identifier",)
 
     @pytest.mark.parametrize(
         "term_id,frequency",
@@ -50,3 +56,41 @@ class TestHpoFrequency:
 
         assert hpo_frequency is not None
         assert hpo_frequency.frequency == pytest.approx(frequency)
+
+    @pytest.mark.parametrize(
+        "term_id,cohort_size,expected",
+        [
+            # Cohort size 5
+            (EXCLUDED, 5, 0),
+            (VERY_RARE, 5, 1),
+            (OCCASIONAL, 5, 1),
+            (FREQUENT, 5, 3),
+            (VERY_FREQUENT, 5, 4),
+            (OBLIGATE, 5, 5),
+            # Cohort size 10
+            (EXCLUDED, 10, 0),
+            (VERY_RARE, 10, 1),
+            (OCCASIONAL, 10, 2),
+            (FREQUENT, 10, 5),
+            (VERY_FREQUENT, 10, 9),
+            (OBLIGATE, 10, 10),
+            # Cohort size 100
+            (EXCLUDED, 100, 0),
+            (VERY_RARE, 100, 2),
+            (OCCASIONAL, 100, 17),
+            (FREQUENT, 100, 55),
+            (VERY_FREQUENT, 100, 90),
+            (OBLIGATE, 100, 100),
+        ],
+    )
+    def test_compute_numerator(
+        self,
+        term_id: hpotk.TermId,
+        cohort_size: int,
+        expected: int,
+    ):
+        hf = parse_hpo_frequency(term_id)
+        assert hf is not None
+
+        actual = hf.compute_numerator(cohort_size)
+        assert actual == expected
