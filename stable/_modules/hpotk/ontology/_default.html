@@ -92,10 +92,10 @@
         <span class="n">term_id_to_term</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="n">ID</span><span class="p">,</span> <span class="n">MINIMAL_TERM</span><span class="p">],</span>
         <span class="n">version</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_graph</span> <span class="o">=</span> <span class="n">validate_instance</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">OntologyGraph</span><span class="p">,</span> <span class="s2">&quot;graph&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_graph</span> <span class="o">=</span> <span class="n">validate_instance</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">OntologyGraph</span><span class="p">,</span> <span class="s2">"graph"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_current_terms</span> <span class="o">=</span> <span class="n">current_terms</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_term_id_to_term</span> <span class="o">=</span> <span class="n">term_id_to_term</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_version</span> <span class="o">=</span> <span class="n">validate_optional_instance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_version</span> <span class="o">=</span> <span class="n">validate_optional_instance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">graph</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OntologyGraph</span><span class="p">[</span><span class="n">ID</span><span class="p">]:</span>
@@ -132,10 +132,10 @@
         <span class="n">term_id_to_term</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="n">ID</span><span class="p">,</span> <span class="n">TERM</span><span class="p">],</span>
         <span class="n">version</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_graph</span> <span class="o">=</span> <span class="n">validate_instance</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">OntologyGraph</span><span class="p">,</span> <span class="s2">&quot;graph&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_graph</span> <span class="o">=</span> <span class="n">validate_instance</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">OntologyGraph</span><span class="p">,</span> <span class="s2">"graph"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_current_terms</span> <span class="o">=</span> <span class="n">current_terms</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_term_id_to_term</span> <span class="o">=</span> <span class="n">term_id_to_term</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_version</span> <span class="o">=</span> <span class="n">validate_optional_instance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">&quot;version&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_version</span> <span class="o">=</span> <span class="n">validate_optional_instance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="s2">"version"</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">graph</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OntologyGraph</span><span class="p">[</span><span class="n">ID</span><span class="p">]:</span>
@@ -171,14 +171,14 @@
     <span class="n">terms</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">MINIMAL_TERM</span><span class="p">],</span>
     <span class="n">version</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MinimalOntology</span><span class="p">[</span><span class="n">ID</span><span class="p">,</span> <span class="n">MINIMAL_TERM</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create minimal ontology from the components.</span>
 
 <span class="sd">    :param graph: the ontology graph.</span>
 <span class="sd">    :param terms: ALL ontology terms (both obsolete and primary).</span>
 <span class="sd">    :param version: ontology version or `None` if unknown.</span>
 <span class="sd">    :return: the ontology</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">current_terms</span> <span class="o">=</span> <span class="p">[</span><span class="n">term</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span> <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">is_current</span><span class="p">]</span>
     <span class="n">term_id_to_term</span> <span class="o">=</span> <span class="n">make_term_id_map</span><span class="p">(</span><span class="n">current_terms</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">DefaultMinimalOntology</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">current_terms</span><span class="p">,</span> <span class="n">term_id_to_term</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span></div>
@@ -192,14 +192,14 @@
     <span class="n">terms</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">TERM</span><span class="p">],</span>
     <span class="n">version</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ontology</span><span class="p">[</span><span class="n">ID</span><span class="p">,</span> <span class="n">TERM</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create ontology from the components.</span>
 
 <span class="sd">    :param graph: the ontology graph.</span>
 <span class="sd">    :param terms: ALL ontology terms (both obsolete and primary).</span>
 <span class="sd">    :param version: ontology version or `None` if unknown.</span>
 <span class="sd">    :return: the ontology.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">current_terms</span> <span class="o">=</span> <span class="p">[</span><span class="n">term</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span> <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">is_current</span><span class="p">]</span>
     <span class="n">term_id_to_term</span> <span class="o">=</span> <span class="n">make_term_id_map</span><span class="p">(</span><span class="n">current_terms</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">DefaultOntology</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">current_terms</span><span class="p">,</span> <span class="n">term_id_to_term</span><span class="p">,</span> <span class="n">version</span><span class="p">)</span></div>
@@ -209,12 +209,12 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">make_term_id_map</span><span class="p">(</span>
     <span class="n">terms</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">MINIMAL_TERM</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="n">ID</span><span class="p">,</span> <span class="n">MINIMAL_TERM</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Create a mapping from primary and alternate IDs to `MINIMAL_TERM`.</span>
 
 <span class="sd">    :param terms: current ontology terms</span>
 <span class="sd">    :return: mapping from primary and alternate IDs to `MINIMAL_TERM`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">data</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">:</span>
         <span class="n">data</span><span class="p">[</span><span class="n">term</span><span class="o">.</span><span class="n">identifier</span><span class="p">]</span> <span class="o">=</span> <span class="n">term</span>
@@ -224,9 +224,9 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_validate_term_id</span><span class="p">(</span><span class="n">term_id</span><span class="p">:</span> <span class="n">CURIE_OR_TERM_ID_OR_IDENTIFIED</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TermId</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Validate that `term_id` is a `TermId` or a valid CURIE `str`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">term_id</span><span class="p">,</span> <span class="n">TermId</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">term_id</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">term_id</span><span class="p">,</span> <span class="n">Identified</span><span class="p">):</span>
@@ -234,7 +234,7 @@
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">term_id</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="n">term_id</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Expected a `str`, a `TermId` or an `Identified` entity but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">term_id</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected a `str`, a `TermId` or an `Identified` entity but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">term_id</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 
            </div>

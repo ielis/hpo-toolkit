@@ -91,24 +91,24 @@
 <div class="viewcode-block" id="OntologyType">
 <a class="viewcode-back" href="../../../apidocs/hpotk.store.html#hpotk.OntologyType">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">OntologyType</span><span class="p">(</span><span class="n">enum</span><span class="o">.</span><span class="n">Enum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Enum with the ontologies supported by the :class:`OntologyStore`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">HPO</span> <span class="o">=</span> <span class="s2">&quot;HPO&quot;</span><span class="p">,</span> <span class="s2">&quot;HP&quot;</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="n">HPO</span> <span class="o">=</span> <span class="s2">"HPO"</span><span class="p">,</span> <span class="s2">"HP"</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Human Phenotype Ontology.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">MAxO</span> <span class="o">=</span> <span class="s2">&quot;MAxO&quot;</span><span class="p">,</span> <span class="s2">&quot;MAXO&quot;</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="n">MAxO</span> <span class="o">=</span> <span class="s2">"MAxO"</span><span class="p">,</span> <span class="s2">"MAXO"</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Medical Action Ontology.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">MONDO</span> <span class="o">=</span> <span class="s2">&quot;MONDO&quot;</span><span class="p">,</span> <span class="s2">&quot;MONDO&quot;</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="n">MONDO</span> <span class="o">=</span> <span class="s2">"MONDO"</span><span class="p">,</span> <span class="s2">"MONDO"</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Mondo Disease Ontology.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="n">obj</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
@@ -120,15 +120,15 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">identifier</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get a `str` with the ontology identifier (e.g. ``HP`` for HPO).</span>
 
 <span class="sd">        &gt;&gt;&gt; from hpotk.store import OntologyType</span>
 <span class="sd">        &gt;&gt;&gt; OntologyType.HPO.identifier</span>
-<span class="sd">        &#39;HP&#39;</span>
+<span class="sd">        'HP'</span>
 <span class="sd">        &gt;&gt;&gt; OntologyType.MAxO.identifier</span>
-<span class="sd">        &#39;MAXO&#39;</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        'MAXO'</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_id_</span></div>
 
 
@@ -136,10 +136,10 @@
 <div class="viewcode-block" id="RemoteOntologyService">
 <a class="viewcode-back" href="../../../apidocs/hpotk.store.html#hpotk.RemoteOntologyService">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">RemoteOntologyService</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `RemoteOntologyService` knows how to open a :class:`typing.BinaryIO`</span>
 <span class="sd">    for reading content of an `ontology_type` of a particular `release`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="RemoteOntologyService.fetch_ontology">
 <a class="viewcode-back" href="../../../apidocs/hpotk.store.html#hpotk.RemoteOntologyService.fetch_ontology">[docs]</a>
@@ -149,13 +149,13 @@
         <span class="n">ontology_type</span><span class="p">:</span> <span class="n">OntologyType</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">io</span><span class="o">.</span><span class="n">BufferedIOBase</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Open a connection for reading bytes of the `ontology_type` from a remote resource.</span>
 
 <span class="sd">        :param ontology_type: the desired ontology kind, e.g. :class:`OntologyType.HPO`.</span>
 <span class="sd">        :param release: a `str` with the desired ontology release.</span>
 <span class="sd">        :return: a binary IO for reading the ontology data.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 </div>
 
@@ -164,9 +164,9 @@
 <div class="viewcode-block" id="OntologyReleaseService">
 <a class="viewcode-back" href="../../../apidocs/hpotk.store.html#hpotk.OntologyReleaseService">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">OntologyReleaseService</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `OntologyReleaseService` knows how to fetch ontology release tags, such as `v2023-10-09` for HPO.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="OntologyReleaseService.fetch_tags">
 <a class="viewcode-back" href="../../../apidocs/hpotk.store.html#hpotk.OntologyReleaseService.fetch_tags">[docs]</a>
@@ -175,12 +175,12 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">ontology_type</span><span class="p">:</span> <span class="n">OntologyType</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Fetch sequence of tags for an ontology.</span>
 
 <span class="sd">        :param ontology_type: the target ontology type.</span>
 <span class="sd">        :return:</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 </div>
 
@@ -189,9 +189,9 @@
 <div class="viewcode-block" id="OntologyStore">
 <a class="viewcode-back" href="../../../apidocs/hpotk.store.html#hpotk.OntologyStore">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">OntologyStore</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `OntologyStore` stores versions of the supported ontologies.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -204,12 +204,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_ontology_release_service</span> <span class="o">=</span> <span class="n">validate_instance</span><span class="p">(</span>
             <span class="n">ontology_release_service</span><span class="p">,</span>
             <span class="n">OntologyReleaseService</span><span class="p">,</span>
-            <span class="s2">&quot;ontology_release_service&quot;</span><span class="p">,</span>
+            <span class="s2">"ontology_release_service"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_remote_ontology_service</span> <span class="o">=</span> <span class="n">validate_instance</span><span class="p">(</span>
             <span class="n">remote_ontology_service</span><span class="p">,</span>
             <span class="n">RemoteOntologyService</span><span class="p">,</span>
-            <span class="s2">&quot;remote_ontology_service&quot;</span><span class="p">,</span>
+            <span class="s2">"remote_ontology_service"</span><span class="p">,</span>
         <span class="p">)</span>
 
 <div class="viewcode-block" id="OntologyStore.load_minimal_ontology">
@@ -220,14 +220,14 @@
         <span class="n">release</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MinimalOntology</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Load a `release` of a given `ontology_type` as a minimal ontology.</span>
 
 <span class="sd">        :param ontology_type: the desired ontology type, see :class:`OntologyType` for a list of supported ontologies.</span>
 <span class="sd">        :param release: a `str` with the ontology release tag or `None` if the latest ontology should be fetched.</span>
 <span class="sd">        :param kwargs: key-value arguments passed to the low-level loader function (currently :func:`load_minimal_ontology`).</span>
 <span class="sd">        :return: a minimal ontology.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_impl_load_ontology</span><span class="p">(</span>
             <span class="n">load_minimal_ontology</span><span class="p">,</span>
             <span class="n">ontology_type</span><span class="p">,</span>
@@ -244,7 +244,7 @@
         <span class="n">release</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ontology</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Load a `release` of a given `ontology_type` as an ontology.</span>
 
 <span class="sd">        :param ontology_type: the desired ontology type, see :class:`OntologyType` for a list of supported ontologies.</span>
@@ -252,7 +252,7 @@
 <span class="sd">        :param kwargs: key-value arguments passed to the low-level loader function (currently :func:`load_ontology`).</span>
 <span class="sd">        :return: an ontology.</span>
 <span class="sd">        :raises ValueError: if the `release` corresponds to a non-existing ontology release.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_impl_load_ontology</span><span class="p">(</span>
             <span class="n">load_ontology</span><span class="p">,</span>
             <span class="n">ontology_type</span><span class="p">,</span>
@@ -263,12 +263,12 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">store_dir</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get a `str` with a platform specific absolute path to the data directory.</span>
 
 <span class="sd">        The data directory points to `$HOME/.hpo-toolkit` on UNIX and `$HOME/hpo-toolkit` on Windows.</span>
 <span class="sd">        The folder is created if it does not exist.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_store_dir</span>
 
 <div class="viewcode-block" id="OntologyStore.load_minimal_hpo">
@@ -277,17 +277,17 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MinimalOntology</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        A convenience method for loading a specific HPO release.</span>
 
 <span class="sd">        :param release: an optional `str` with the desired HPO release (if `None`, the latest HPO will be provided).</span>
 <span class="sd">        :return: a :class:`hpotk.MinimalOntology` with the HPO data.</span>
 <span class="sd">        :raises ValueError: if the `release` corresponds to a non-existing HPO release.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_minimal_ontology</span><span class="p">(</span>
             <span class="n">OntologyType</span><span class="o">.</span><span class="n">HPO</span><span class="p">,</span>
             <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span>
-            <span class="n">prefixes_of_interest</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;HP&quot;</span><span class="p">},</span>
+            <span class="n">prefixes_of_interest</span><span class="o">=</span><span class="p">{</span><span class="s2">"HP"</span><span class="p">},</span>
         <span class="p">)</span></div>
 
 
@@ -297,17 +297,17 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Ontology</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        A convenience method for loading a specific HPO release.</span>
 
 <span class="sd">        :param release: an optional `str` with the desired HPO release (if `None`, the latest HPO will be provided).</span>
 <span class="sd">        :return: a :class:`hpotk.Ontology` with the HPO data.</span>
 <span class="sd">        :raises ValueError: if the `release` corresponds to a non-existing HPO release.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_ontology</span><span class="p">(</span>
             <span class="n">OntologyType</span><span class="o">.</span><span class="n">HPO</span><span class="p">,</span>
             <span class="n">release</span><span class="o">=</span><span class="n">release</span><span class="p">,</span>
-            <span class="n">prefixes_of_interest</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;HP&quot;</span><span class="p">},</span>
+            <span class="n">prefixes_of_interest</span><span class="o">=</span><span class="p">{</span><span class="s2">"HP"</span><span class="p">},</span>
         <span class="p">)</span></div>
 
 
@@ -317,11 +317,11 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">ontology_type</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="n">OntologyType</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Clear all ontology resources or resources of selected `ontology_type`.</span>
 
 <span class="sd">        :param ontology_type: the ontology to be cleared or `None` if resources of *all* ontologies should be cleared.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">to_delete</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">if</span> <span class="n">ontology_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">to_delete</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_store_dir</span><span class="p">))</span>
@@ -343,7 +343,7 @@
         <span class="n">ontology_type</span><span class="p">:</span> <span class="n">OntologyType</span><span class="p">,</span>
         <span class="n">release</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Resolve the path of the ontology resource (e.g. HPO `hp.json` file) within the ontology store.</span>
 
 <span class="sd">        Note, the path points to the location of the ontology resource in the local filesystem.</span>
@@ -353,35 +353,35 @@
 
 <span class="sd">        &gt;&gt;&gt; import hpotk</span>
 <span class="sd">        &gt;&gt;&gt; store = hpotk.configure_ontology_store()</span>
-<span class="sd">        &gt;&gt;&gt; store.resolve_store_path(hpotk.store.OntologyType.HPO, release=&#39;v2023-10-09&#39;)  # doctest: +SKIP</span>
-<span class="sd">        &#39;/home/user/.hpo-toolkit/HP/hp.v2023-10-09.json&#39;</span>
+<span class="sd">        &gt;&gt;&gt; store.resolve_store_path(hpotk.store.OntologyType.HPO, release='v2023-10-09')  # doctest: +SKIP</span>
+<span class="sd">        '/home/user/.hpo-toolkit/HP/hp.v2023-10-09.json'</span>
 
 <span class="sd">        :param ontology_type: the desired ontology type, see :class:`OntologyType` for a list of supported ontologies.</span>
 <span class="sd">        :param release: an optional `str` with the desired ontology release (if `None`, the latest ontology will be provided).</span>
 <span class="sd">        :return: a `str` with path to the ontology resource.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">fdir_ontology</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_store_dir</span><span class="p">,</span> <span class="n">ontology_type</span><span class="o">.</span><span class="n">identifier</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">release</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="c1"># Fetch the latest release tag, assuming the lexicographic tag sort order.</span>
             <span class="n">release</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fetch_latest_release_if_missing</span><span class="p">(</span><span class="n">ontology_type</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">fdir_ontology</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ontology_type</span><span class="o">.</span><span class="n">identifier</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">release</span><span class="si">}</span><span class="s2">.json&quot;</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">fdir_ontology</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ontology_type</span><span class="o">.</span><span class="n">identifier</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">release</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_fetch_latest_release_if_missing</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">ontology_type</span><span class="p">:</span> <span class="n">OntologyType</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Retrieve the latest release tag of the given `ontology_type`.</span>
 
 <span class="sd">        :param ontology_type: the ontology resource of interest</span>
 <span class="sd">        :return: a `str` with the latest ontology tag</span>
 <span class="sd">        :raises ValueError` if unable to retrieve the latest release tag from the ontology release service</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">key</span><span class="p">(</span><span class="n">val</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;v&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">val</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"v"</span><span class="p">):</span>
                 <span class="k">return</span> <span class="n">val</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">val</span>
@@ -393,7 +393,7 @@
             <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">latest_tag</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unable to retrieve the latest tag for </span><span class="si">{</span><span class="n">ontology_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unable to retrieve the latest tag for </span><span class="si">{</span><span class="n">ontology_type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">latest_tag</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_impl_load_ontology</span><span class="p">(</span>
@@ -414,11 +414,11 @@
             <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">fdir_ontology</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="k">with</span> <span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_remote_ontology_service</span><span class="o">.</span><span class="n">fetch_ontology</span><span class="p">(</span><span class="n">ontology_type</span><span class="p">,</span> <span class="n">release</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">,</span>
-                <span class="nb">open</span><span class="p">(</span><span class="n">fpath_ontology</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh_ontology</span><span class="p">,</span>
+                <span class="nb">open</span><span class="p">(</span><span class="n">fpath_ontology</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fh_ontology</span><span class="p">,</span>
             <span class="p">):</span>
                 <span class="n">fh_ontology</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Stored the ontology at </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fpath_ontology</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Stored the ontology at </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">fpath_ontology</span><span class="p">)</span>
 
         <span class="c1"># Load the ontology</span>
         <span class="k">return</span> <span class="n">loader_func</span><span class="p">(</span><span class="n">fpath_ontology</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>

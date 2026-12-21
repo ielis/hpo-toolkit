@@ -92,15 +92,15 @@
 
 <span class="c1"># A newtype for stronger typing. We use these in `GraphFactory` below.</span>
 <span class="n">DirectedEdge</span> <span class="o">=</span> <span class="n">typing</span><span class="o">.</span><span class="n">Tuple</span><span class="p">[</span><span class="n">TermId</span><span class="p">,</span> <span class="n">TermId</span><span class="p">]</span>
-<span class="n">GRAPH</span> <span class="o">=</span> <span class="n">typing</span><span class="o">.</span><span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;GRAPH&quot;</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">OntologyGraph</span><span class="p">)</span>
+<span class="n">GRAPH</span> <span class="o">=</span> <span class="n">typing</span><span class="o">.</span><span class="n">TypeVar</span><span class="p">(</span><span class="s2">"GRAPH"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="n">OntologyGraph</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="GraphFactory">
 <a class="viewcode-back" href="../../../apidocs/hpotk.graph.html#hpotk.graph.GraphFactory">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GraphFactory</span><span class="p">(</span><span class="n">typing</span><span class="o">.</span><span class="n">Generic</span><span class="p">[</span><span class="n">GRAPH</span><span class="p">],</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Graph factory creates a graph from a list of `TermId` pairs.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
@@ -109,13 +109,13 @@
 <a class="viewcode-back" href="../../../apidocs/hpotk.graph.html#hpotk.graph.GraphFactory.create_graph">[docs]</a>
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">edge_list</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">GRAPH</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Create graph from edge list.</span>
 
 <span class="sd">        :param edge_list: a sequence of directed edges - tuples where the first item is the source</span>
 <span class="sd">          and the second item is the destination.</span>
 <span class="sd">        :return: the graph</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 </div>
 
@@ -124,19 +124,19 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">AbstractCsrGraphFactory</span><span class="p">(</span><span class="n">GraphFactory</span><span class="p">[</span><span class="n">OntologyGraph</span><span class="p">],</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">edge_list</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">OntologyGraph</span><span class="p">:</span>
         <span class="c1"># Find root node</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Creating ontology graph from </span><span class="si">%d</span><span class="s2"> edges&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">edge_list</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Creating ontology graph from </span><span class="si">%d</span><span class="s2"> edges"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">edge_list</span><span class="p">))</span>
         <span class="n">root</span><span class="p">,</span> <span class="n">edge_list</span> <span class="o">=</span> <span class="n">_phenol_find_root</span><span class="p">(</span><span class="n">edge_list</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Found root </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Found root </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 
-        <span class="c1"># Prepare node list. We MUST sort the list, otherwise building of the IncrementalCsrMatrix won&#39;t work.</span>
+        <span class="c1"># Prepare node list. We MUST sort the list, otherwise building of the IncrementalCsrMatrix won't work.</span>
         <span class="n">nodes</span> <span class="o">=</span> <span class="n">get_array_of_unique_and_sorted_nodes</span><span class="p">(</span><span class="n">edge_list</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Extracted </span><span class="si">%d</span><span class="s2"> nodes&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Extracted </span><span class="si">%d</span><span class="s2"> nodes"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
 
         <span class="c1"># Build the adjacency matrix</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Building sparse adjacency matrix&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Building sparse adjacency matrix"</span><span class="p">)</span>
         <span class="n">cm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_adjacency_matrix</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">edge_list</span><span class="p">)</span>
         <span class="c1"># Assemble the ontology</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Finalizing the ontology graph&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Finalizing the ontology graph"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">BisectPoweredCsrOntologyGraph</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">nodes</span><span class="p">,</span> <span class="n">cm</span><span class="p">)</span>
 
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
@@ -147,17 +147,17 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CsrGraphFactory</span><span class="p">(</span><span class="n">AbstractCsrGraphFactory</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A factory for creating `OntologyGraph` that is backed by a compressed sparse row (CSR) connectivity matrix.</span>
 
 <span class="sd">    .. deprecated::</span>
 <span class="sd">      Use :class:`hpotk.graph.IncrementalCsrGraphFactory` instead.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># REMOVE(v1.0.0)</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-            <span class="s2">&quot;CsrGraphFactory was deprecated and will be removed in v1.0.0&quot;</span><span class="p">,</span>
+            <span class="s2">"CsrGraphFactory was deprecated and will be removed in v1.0.0"</span><span class="p">,</span>
             <span class="ne">DeprecationWarning</span><span class="p">,</span>
             <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
         <span class="p">)</span>
@@ -177,10 +177,10 @@
 <div class="viewcode-block" id="CsrIndexedGraphFactory">
 <a class="viewcode-back" href="../../../apidocs/hpotk.graph.html#hpotk.graph.CsrIndexedGraphFactory">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CsrIndexedGraphFactory</span><span class="p">(</span><span class="n">GraphFactory</span><span class="p">[</span><span class="n">IndexedOntologyGraph</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `CsrIndexedGraphFactory` builds an :class:`IndexedOntologyGraph` that is backed by two CSR arrays for storing</span>
 <span class="sd">    the parent and child nodes of an ontology graph node.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -189,13 +189,13 @@
 <a class="viewcode-back" href="../../../apidocs/hpotk.graph.html#hpotk.graph.CsrIndexedGraphFactory.create_graph">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">create_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">edge_list</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">IndexedOntologyGraph</span><span class="p">[</span><span class="n">TermId</span><span class="p">]:</span>
         <span class="c1"># Find root node</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Creating ontology graph from </span><span class="si">%d</span><span class="s2"> edges&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">edge_list</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Creating ontology graph from </span><span class="si">%d</span><span class="s2"> edges"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">edge_list</span><span class="p">))</span>
         <span class="n">root</span><span class="p">,</span> <span class="n">edge_list</span> <span class="o">=</span> <span class="n">_phenol_find_root</span><span class="p">(</span><span class="n">edge_list</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Found root </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Found root </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 
-        <span class="c1"># Prepare node list. We MUST sort the list, otherwise building of the IncrementalCsrMatrix won&#39;t work.</span>
+        <span class="c1"># Prepare node list. We MUST sort the list, otherwise building of the IncrementalCsrMatrix won't work.</span>
         <span class="n">nodes</span> <span class="o">=</span> <span class="n">get_array_of_unique_and_sorted_nodes</span><span class="p">(</span><span class="n">edge_list</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Extracted </span><span class="si">%d</span><span class="s2"> nodes&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Extracted </span><span class="si">%d</span><span class="s2"> nodes"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nodes</span><span class="p">))</span>
 
         <span class="n">root_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_root_idx</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
         <span class="n">csr_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_csr_data</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">edge_list</span><span class="p">)</span>
@@ -210,7 +210,7 @@
             <span class="k">if</span> <span class="n">node</span> <span class="o">==</span> <span class="n">root</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">i</span>
 
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Did not find root </span><span class="si">{</span><span class="n">root</span><span class="si">}</span><span class="s2"> in the nodes&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Did not find root </span><span class="si">{</span><span class="n">root</span><span class="si">}</span><span class="s2"> in the nodes"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_csr_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">edges</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">CsrData</span><span class="p">:</span>
         <span class="n">adjacent_edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_adjacent_edges</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="p">)</span>
@@ -290,7 +290,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_phenol_find_root</span><span class="p">(</span>
     <span class="n">edge_list</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Tuple</span><span class="p">[</span><span class="n">NODE</span><span class="p">,</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Find an ontology root candidate - the term that is parent of all elements using `DirectedEdge` that represents</span>
 <span class="sd">    `src` -&gt; `is_a` -&gt; `dst` relationship.</span>
 
@@ -300,7 +300,7 @@
 <span class="sd">    - two or more term IDs with no parents are found, we add `OWL_THING` as the root term.</span>
 <span class="sd">    :param edge_list:</span>
 <span class="sd">    :return: a tuple with the root and possibly updated edge_list</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">root_candidate_set</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Set</span><span class="p">[</span><span class="n">TermId</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="n">remove_mark_set</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Set</span><span class="p">[</span><span class="n">TermId</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edge_list</span><span class="p">:</span>
@@ -309,13 +309,13 @@
 
     <span class="n">candidates</span> <span class="o">=</span> <span class="n">root_candidate_set</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">remove_mark_set</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;No root candidate found&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No root candidate found"</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">candidates</span><span class="o">.</span><span class="n">pop</span><span class="p">(),</span> <span class="n">edge_list</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># No single root candidate, so create a new one and add it into the nodes and edges</span>
         <span class="c1"># As per suggestion https://github.com/monarch-initiative/phenol/issues/163#issuecomment-452880405</span>
-        <span class="c1"># We&#39;ll use owl:Thing instead of ID:0000000 so as not to potentially conflict with an existing term id.</span>
+        <span class="c1"># We'll use owl:Thing instead of ID:0000000 so as not to potentially conflict with an existing term id.</span>
         <span class="c1"># TODO - we need tests!</span>
         <span class="n">edge_list_copy</span> <span class="o">=</span> <span class="p">[</span><span class="n">val</span> <span class="k">for</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">edge_list</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
@@ -328,9 +328,9 @@
 <div class="viewcode-block" id="IncrementalCsrGraphFactory">
 <a class="viewcode-back" href="../../../apidocs/hpotk.graph.html#hpotk.graph.IncrementalCsrGraphFactory">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IncrementalCsrGraphFactory</span><span class="p">(</span><span class="n">AbstractCsrGraphFactory</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The CSR graph factory that builds the `row`, `col` and `data` in an incremental fashion.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_adjacency_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nodes</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">TermId</span><span class="p">],</span> <span class="n">edges</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">]):</span>
         <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">data</span> <span class="o">=</span> <span class="n">make_row_col_data</span><span class="p">(</span><span class="n">nodes</span><span class="p">,</span> <span class="n">edges</span><span class="p">)</span>
@@ -363,20 +363,20 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_partition_edges</span><span class="p">(</span>
     <span class="n">nodes</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">TermId</span><span class="p">],</span> <span class="n">edge_list</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Prepare a mapping from a node index to all edges that reference the node.</span>
 
 <span class="sd">    :param nodes: a sequence of nodes.</span>
 <span class="sd">    :param edge_list: a sequence of edges.</span>
 <span class="sd">    :return: a mapping from a node index to a sequence of edges that reference the node.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
     <span class="n">last_src</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">last_idx</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edge_list</span><span class="p">:</span>
         <span class="n">src</span> <span class="o">=</span> <span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">src</span> <span class="o">==</span> <span class="n">last_src</span><span class="p">:</span>
-            <span class="c1">#  leverage Let&#39;s save one binary search</span>
+            <span class="c1">#  leverage Let's save one binary search</span>
             <span class="n">src_idx</span> <span class="o">=</span> <span class="n">last_idx</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">last_src</span> <span class="o">=</span> <span class="n">src</span>
@@ -394,14 +394,14 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_preprocess_edges</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">TermId</span><span class="p">,</span> <span class="n">relevant_edges</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Iterable</span><span class="p">[</span><span class="n">DirectedEdge</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get a generator for yielding tuples with a term_id and a relationship code for terms/nodes that have a relationship</span>
 <span class="sd">    with the `source`.</span>
 
 <span class="sd">    :param source: a term ID for which we are generating the CSR row.</span>
 <span class="sd">    :param relevant_edges: a sequence of edges that reference the `source` term ID</span>
 <span class="sd">    :return: a tuple with the node/term ID and the relationship to store in the graph.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">relevant_edges</span><span class="p">:</span>
         <span class="n">sub</span><span class="p">,</span> <span class="n">obj</span> <span class="o">=</span> <span class="n">edge</span>
         <span class="k">if</span> <span class="n">source</span> <span class="o">!=</span> <span class="n">sub</span> <span class="ow">and</span> <span class="n">source</span> <span class="o">==</span> <span class="n">obj</span><span class="p">:</span>
@@ -411,7 +411,7 @@
         <span class="k">elif</span> <span class="n">source</span> <span class="o">!=</span> <span class="n">obj</span> <span class="ow">and</span> <span class="n">source</span> <span class="o">==</span> <span class="n">sub</span><span class="p">:</span>
             <span class="k">yield</span> <span class="n">obj</span><span class="p">,</span> <span class="n">SimpleCsrOntologyGraph</span><span class="o">.</span><span class="n">CHILD_RELATIONSHIP_CODE</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;source </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> must either be a subject or object of the edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"source </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> must either be a subject or object of the edge </span><span class="si">{</span><span class="n">edge</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_index_of_using_binary_search</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">typing</span><span class="o">.</span><span class="n">Sequence</span><span class="p">[</span><span class="n">TermId</span><span class="p">],</span> <span class="n">x</span><span class="p">:</span> <span class="n">TermId</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>

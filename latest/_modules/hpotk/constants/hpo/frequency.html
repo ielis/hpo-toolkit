@@ -119,9 +119,9 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;HpoFrequency(identifier=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">identifier</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">, &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;lower_bound=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="si">}</span><span class="s2">, &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;upper_bound=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="si">}</span><span class="s2">)&quot;</span>
+            <span class="sa">f</span><span class="s2">"HpoFrequency(identifier=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">identifier</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"lower_bound=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lower_bound</span><span class="si">}</span><span class="s2">, "</span>
+            <span class="sa">f</span><span class="s2">"upper_bound=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">upper_bound</span><span class="si">}</span><span class="s2">)"</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -130,14 +130,14 @@
 
 
 <span class="c1"># Children of Frequency `HP:0040279`.</span>
-<span class="n">FREQUENCY</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">&quot;HP:0040279&quot;</span><span class="p">)</span>
+<span class="n">FREQUENCY</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">"HP:0040279"</span><span class="p">)</span>
 
-<span class="n">EXCLUDED</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">&quot;HP:0040285&quot;</span><span class="p">)</span>
-<span class="n">VERY_RARE</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">&quot;HP:0040284&quot;</span><span class="p">)</span>
-<span class="n">OCCASIONAL</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">&quot;HP:0040283&quot;</span><span class="p">)</span>
-<span class="n">FREQUENT</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">&quot;HP:0040282&quot;</span><span class="p">)</span>
-<span class="n">VERY_FREQUENT</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">&quot;HP:0040281&quot;</span><span class="p">)</span>
-<span class="n">OBLIGATE</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">&quot;HP:0040280&quot;</span><span class="p">)</span>
+<span class="n">EXCLUDED</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">"HP:0040285"</span><span class="p">)</span>
+<span class="n">VERY_RARE</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">"HP:0040284"</span><span class="p">)</span>
+<span class="n">OCCASIONAL</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">"HP:0040283"</span><span class="p">)</span>
+<span class="n">FREQUENT</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">"HP:0040282"</span><span class="p">)</span>
+<span class="n">VERY_FREQUENT</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">"HP:0040281"</span><span class="p">)</span>
+<span class="n">OBLIGATE</span><span class="p">:</span> <span class="n">TermId</span> <span class="o">=</span> <span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s2">"HP:0040280"</span><span class="p">)</span>
 
 
 <span class="n">_frequencies</span> <span class="o">=</span> <span class="p">(</span>
@@ -155,13 +155,13 @@
 <div class="viewcode-block" id="parse_hpo_frequency">
 <a class="viewcode-back" href="../../../../apidocs/hpotk.constants.hpo.frequency.html#hpotk.constants.hpo.frequency.parse_hpo_frequency">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_hpo_frequency</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">CURIE_OR_TERM_ID</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="n">HpoFrequency</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get :class:`HpoFrequency` for given HPO frequency term ID or `None` if the term ID does not represent</span>
 <span class="sd">    a frequency term.</span>
 
 <span class="sd">    :param value: a `str` or :class:`TermId` corresponding to HPO frequency term ID.</span>
 <span class="sd">    :return: :class:`HpoFrequency` or `None`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">TermId</span><span class="p">):</span>
         <span class="n">key</span> <span class="o">=</span> <span class="n">value</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>

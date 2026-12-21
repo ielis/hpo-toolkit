@@ -89,9 +89,9 @@
 <span class="c1"># implement Resnik IC computation starting from a collection of world documents</span>
 <span class="c1"># and see if we can plug in excluded into the values.</span>
 
-<span class="n">HPO_PATTERN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;HP:(?P&lt;ID&gt;\d</span><span class="si">{7}</span><span class="s2">)&quot;</span><span class="p">)</span>
+<span class="n">HPO_PATTERN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"HP:(?P&lt;ID&gt;\d</span><span class="si">{7}</span><span class="s2">)"</span><span class="p">)</span>
 
-<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;hpotk.algorithm.similarity&quot;</span><span class="p">)</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"hpotk.algorithm.similarity"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_common_ancestors</span><span class="p">(</span>
@@ -109,16 +109,16 @@
     <span class="n">ic</span><span class="p">:</span> <span class="n">AnnotationIcContainer</span><span class="p">,</span>
     <span class="n">hpo</span><span class="p">:</span> <span class="n">MinimalOntology</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimilarityContainer</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Precalculate Resnik semantic similarity for HPO :class:`TermId` pairs.</span>
 
 <span class="sd">    :param ic: a mapping for obtaining an information content of a :class:`TermId`.</span>
 <span class="sd">    :param hpo: HPO ontology.</span>
 <span class="sd">    :return: a mapping with Resnik similarity for :class:`TermId` pairs where the similarity :math:`s&gt;0`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">metadata</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="n">hpo</span><span class="o">.</span><span class="n">version</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;hpo_version&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">hpo</span><span class="o">.</span><span class="n">version</span>
+        <span class="n">metadata</span><span class="p">[</span><span class="s2">"hpo_version"</span><span class="p">]</span> <span class="o">=</span> <span class="n">hpo</span><span class="o">.</span><span class="n">version</span>
     <span class="n">metadata</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">ic</span><span class="o">.</span><span class="n">metadata</span><span class="p">)</span>
     <span class="n">data</span> <span class="o">=</span> <span class="n">SimilarityContainer</span><span class="p">(</span><span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">)</span>
     <span class="n">groups</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">hpo</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">get_children</span><span class="p">(</span><span class="n">PHENOTYPIC_ABNORMALITY</span><span class="p">))</span>
@@ -126,7 +126,7 @@
     <span class="k">for</span> <span class="n">section_top</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
         <span class="n">term_name</span> <span class="o">=</span> <span class="n">hpo</span><span class="o">.</span><span class="n">get_term_name</span><span class="p">(</span><span class="n">section_top</span><span class="p">)</span>
         <span class="n">term_ids</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">hpo</span><span class="o">.</span><span class="n">graph</span><span class="o">.</span><span class="n">get_descendants</span><span class="p">(</span><span class="n">section_top</span><span class="p">,</span> <span class="n">include_source</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Calculating for </span><span class="si">{</span><span class="n">term_name</span><span class="si">}</span><span class="s2"> with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">term_ids</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> descendants&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Calculating for </span><span class="si">{</span><span class="n">term_name</span><span class="si">}</span><span class="s2"> with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">term_ids</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> descendants"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">term_ids</span><span class="p">)):</span>
             <span class="n">left</span> <span class="o">=</span> <span class="n">term_ids</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">term_ids</span><span class="p">)):</span>
@@ -151,7 +151,7 @@
                     <span class="n">data</span><span class="o">.</span><span class="n">set_similarity</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">ic_mica</span><span class="p">,</span> <span class="n">previous</span><span class="p">))</span>
                     <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="k">if</span> <span class="n">count</span> <span class="o">%</span> <span class="mi">5_000</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">count</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Processed </span><span class="si">{</span><span class="n">count</span><span class="si">:</span><span class="s2">,d</span><span class="si">}</span><span class="s2"> term pairs&quot;</span><span class="p">)</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Processed </span><span class="si">{</span><span class="n">count</span><span class="si">:</span><span class="s2">,d</span><span class="si">}</span><span class="s2"> term pairs"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">data</span></div>
 

@@ -109,10 +109,10 @@ of HPO annotations. In the sections below, we describe the rules and show how HP
 <li><p><em>Enuresis nocturna</em></p></li>
 </ul>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">curies</span> <span class="o">=</span> <span class="p">[</span>
-<span class="gp">... </span>  <span class="s1">&#39;HP:0001505&#39;</span><span class="p">,</span>  <span class="c1"># Arachnodactyly</span>
-<span class="gp">... </span>  <span class="s1">&#39;HP:0001250&#39;</span><span class="p">,</span>  <span class="c1"># Seizure</span>
-<span class="gp">... </span>  <span class="s1">&#39;HP:0002266&#39;</span><span class="p">,</span>  <span class="c1"># Focal clonic seizure</span>
-<span class="gp">... </span>  <span class="s1">&#39;HP:0010677&#39;</span>   <span class="c1"># Enuresis nocturna</span>
+<span class="gp">... </span>  <span class="s1">'HP:0001505'</span><span class="p">,</span>  <span class="c1"># Arachnodactyly</span>
+<span class="gp">... </span>  <span class="s1">'HP:0001250'</span><span class="p">,</span>  <span class="c1"># Seizure</span>
+<span class="gp">... </span>  <span class="s1">'HP:0002266'</span><span class="p">,</span>  <span class="c1"># Focal clonic seizure</span>
+<span class="gp">... </span>  <span class="s1">'HP:0010677'</span>   <span class="c1"># Enuresis nocturna</span>
 <span class="gp">... </span><span class="p">]</span>
 </pre></div>
 </div>
@@ -123,7 +123,7 @@ of HPO annotations. In the sections below, we describe the rules and show how HP
 </div>
 <p>and let’s finish the setup by loading the toy HPO shipped with the documentation.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fpath_hpo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">&#39;docs&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;hp.toy.json&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fpath_hpo</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s1">'docs'</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'hp.toy.json'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span> <span class="o">=</span> <span class="n">hpotk</span><span class="o">.</span><span class="n">load_minimal_ontology</span><span class="p">(</span><span class="n">fpath_hpo</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -151,7 +151,7 @@ We can check for presence of issues in the input:</p>
 <p>The input is <em>not</em> OK, so we should look at the issues in greater detail:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">validation_result</span> <span class="ow">in</span> <span class="n">vr</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
 <span class="gp">... </span>  <span class="nb">print</span><span class="p">(</span><span class="n">validation_result</span><span class="p">)</span>
-<span class="go">ValidationResult(level=&lt;ValidationLevel.WARNING: 1&gt;, category=&#39;obsolete_term_id_is_used&#39;, message=&#39;Using the obsolete HP:0001505 instead of HP:0001166 for Arachnodactyly&#39;)</span>
+<span class="go">ValidationResult(level=&lt;ValidationLevel.WARNING: 1&gt;, category='obsolete_term_id_is_used', message='Using the obsolete HP:0001505 instead of HP:0001166 for Arachnodactyly')</span>
 </pre></div>
 </div>
 <p>We see that the <cite>HP:0001505</cite> is obsolete and <cite>HP:0001166</cite> should be used as the new <em>Arachnodactyly</em> identifier.</p>
@@ -228,8 +228,8 @@ as an annotation of the individual.</p>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">validation_result</span> <span class="ow">in</span> <span class="n">vr</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
 <span class="gp">... </span>  <span class="nb">print</span><span class="p">(</span><span class="n">validation_result</span><span class="p">)</span>
-<span class="go">ValidationResult(level=&lt;ValidationLevel.WARNING: 1&gt;, category=&#39;obsolete_term_id_is_used&#39;, message=&#39;Using the obsolete HP:0001505 instead of HP:0001166 for Arachnodactyly&#39;)</span>
-<span class="go">ValidationResult(level=&lt;ValidationLevel.ERROR: 2&gt;, category=&#39;annotation_propagation&#39;, message=&#39;Terms should not contain both present Focal clonic seizure [HP:0002266] and its present or excluded ancestor Seizure [HP:0001250]&#39;)</span>
+<span class="go">ValidationResult(level=&lt;ValidationLevel.WARNING: 1&gt;, category='obsolete_term_id_is_used', message='Using the obsolete HP:0001505 instead of HP:0001166 for Arachnodactyly')</span>
+<span class="go">ValidationResult(level=&lt;ValidationLevel.ERROR: 2&gt;, category='annotation_propagation', message='Terms should not contain both present Focal clonic seizure [HP:0002266] and its present or excluded ancestor Seizure [HP:0001250]')</span>
 </pre></div>
 </div>
 <p><a class="reference internal" href="../apidocs/hpotk.validate.html#hpotk.validate.ValidationRunner" title="hpotk.validate.ValidationRunner"><code class="xref py py-class docutils literal notranslate"><span class="pre">hpotk.validate.ValidationRunner</span></code></a> applies several validators and aggregates the issues into

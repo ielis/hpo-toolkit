@@ -91,7 +91,7 @@
 <div class="viewcode-block" id="MinimalOntology">
 <a class="viewcode-back" href="../../../apidocs/hpotk.ontology.html#hpotk.MinimalOntology">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MinimalOntology</span><span class="p">(</span><span class="n">typing</span><span class="o">.</span><span class="n">Generic</span><span class="p">[</span><span class="n">ID</span><span class="p">,</span> <span class="n">MINIMAL_TERM</span><span class="p">],</span> <span class="n">GraphAware</span><span class="p">[</span><span class="n">ID</span><span class="p">],</span> <span class="n">Versioned</span><span class="p">,</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    `MinimalOntology` is a data structure for representing the ontology terms</span>
 <span class="sd">    and the ontology hierarchy.</span>
 
@@ -103,7 +103,7 @@
 
 <span class="sd">    &gt;&gt;&gt; import os</span>
 <span class="sd">    &gt;&gt;&gt; import hpotk</span>
-<span class="sd">    &gt;&gt;&gt; fpath_hpo = os.path.join(&#39;docs&#39;, &#39;data&#39;, &#39;hp.toy.json&#39;)</span>
+<span class="sd">    &gt;&gt;&gt; fpath_hpo = os.path.join('docs', 'data', 'hp.toy.json')</span>
 <span class="sd">    &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(fpath_hpo)</span>
 
 <span class="sd">    The ontology includes the following:</span>
@@ -115,7 +115,7 @@
 <span class="sd">    The ontology acts as a Python container of term IDs,</span>
 <span class="sd">    we can check if a term is in the ontology as:</span>
 
-<span class="sd">    &gt;&gt;&gt; seizure_curie = &#39;HP:0001250&#39;</span>
+<span class="sd">    &gt;&gt;&gt; seizure_curie = 'HP:0001250'</span>
 <span class="sd">    &gt;&gt;&gt; seizure_curie in hpo</span>
 <span class="sd">    True</span>
 
@@ -137,72 +137,72 @@
 <span class="sd">      The toy HPO has only 393 terms. Real-life HPO has much more terms.</span>
 
 <span class="sd">    The terms of `MinimalOntology` are instances of :class:`hpotk.model.MinimalTerm`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">term_ids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Iterator</span><span class="p">[</span><span class="n">ID</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get an iterator over term IDs of the primary AND obsolete ontology terms.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span>
 
     <span class="nd">@property</span>
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">terms</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Iterator</span><span class="p">[</span><span class="n">MINIMAL_TERM</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get an iterator over current terms (*not* obsolete terms).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span>
 
 <div class="viewcode-block" id="MinimalOntology.get_term">
 <a class="viewcode-back" href="../../../apidocs/hpotk.ontology.html#hpotk.MinimalOntology.get_term">[docs]</a>
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_term</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">term_id</span><span class="p">:</span> <span class="n">CURIE_OR_TERM_ID_OR_IDENTIFIED</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="n">MINIMAL_TERM</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the current term for a `term_id`.</span>
 
 <span class="sd">        .. testsetup::</span>
 
 <span class="sd">          &gt;&gt;&gt; import os, hpotk</span>
-<span class="sd">          &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join(&#39;docs&#39;, &#39;data&#39;, &#39;hp.toy.json&#39;))</span>
+<span class="sd">          &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join('docs', 'data', 'hp.toy.json'))</span>
 
-<span class="sd">        &gt;&gt;&gt; seizure = hpo.get_term(&#39;HP:0001250&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; seizure = hpo.get_term('HP:0001250')</span>
 <span class="sd">        &gt;&gt;&gt; seizure.name</span>
-<span class="sd">        &#39;Seizure&#39;</span>
+<span class="sd">        'Seizure'</span>
 
-<span class="sd">        :param term_id: a CURIE `str` (e.g. &#39;HP:1234567&#39;), a :class:`hpotk.model.TermId` or</span>
+<span class="sd">        :param term_id: a CURIE `str` (e.g. 'HP:1234567'), a :class:`hpotk.model.TermId` or</span>
 <span class="sd">         an :class:`hpotk.model.Identified` entity that represents a *current* or an *obsolete* term.</span>
 <span class="sd">        :return: the current term or `None` if the ontology does not contain the term ID.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="MinimalOntology.get_term_name">
 <a class="viewcode-back" href="../../../apidocs/hpotk.ontology.html#hpotk.MinimalOntology.get_term_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_term_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">term_id</span><span class="p">:</span> <span class="n">CURIE_OR_TERM_ID_OR_IDENTIFIED</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">typing</span><span class="o">.</span><span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the name of the term with a `term_id`.</span>
 
 <span class="sd">        .. testsetup::</span>
 
 <span class="sd">          &gt;&gt;&gt; import os, hpotk</span>
-<span class="sd">          &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join(&#39;docs&#39;, &#39;data&#39;, &#39;hp.toy.json&#39;))</span>
+<span class="sd">          &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join('docs', 'data', 'hp.toy.json'))</span>
 
-<span class="sd">        &gt;&gt;&gt; seizure_name = hpo.get_term_name(&#39;HP:0001250&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; seizure_name = hpo.get_term_name('HP:0001250')</span>
 <span class="sd">        &gt;&gt;&gt; seizure_name</span>
-<span class="sd">        &#39;Seizure&#39;</span>
+<span class="sd">        'Seizure'</span>
 
-<span class="sd">        :param term_id: a CURIE `str` (e.g. &#39;HP:1234567&#39;), a :class:`hpotk.model.TermId` or</span>
+<span class="sd">        :param term_id: a CURIE `str` (e.g. 'HP:1234567'), a :class:`hpotk.model.TermId` or</span>
 <span class="sd">         an :class:`hpotk.model.Identified` entity that represents a *current* or an *obsolete* term.</span>
 <span class="sd">        :return: name of the term if the term is in ontology or `None` otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">term</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_term</span><span class="p">(</span><span class="n">term_id</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">term</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">term</span> <span class="k">else</span> <span class="kc">None</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">term_id</span><span class="p">:</span> <span class="n">CURIE_OR_TERM_ID_OR_IDENTIFIED</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Test if the ontology contains a `term_id`.</span>
 
 <span class="sd">        Use :func:`get_term` if you want to use the corresponding term apart from knowing that it is there.</span>
@@ -210,40 +210,40 @@
 <span class="sd">        .. testsetup::</span>
 
 <span class="sd">          &gt;&gt;&gt; import os, hpotk</span>
-<span class="sd">          &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join(&#39;docs&#39;, &#39;data&#39;, &#39;hp.toy.json&#39;))</span>
+<span class="sd">          &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join('docs', 'data', 'hp.toy.json'))</span>
 
-<span class="sd">        &gt;&gt;&gt; &#39;HP:0001250&#39; in hpo  # CURIE</span>
+<span class="sd">        &gt;&gt;&gt; 'HP:0001250' in hpo  # CURIE</span>
 <span class="sd">        True</span>
 
-<span class="sd">        &gt;&gt;&gt; term_id = hpotk.TermId.from_curie(&#39;HP:0001250&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; term_id = hpotk.TermId.from_curie('HP:0001250')</span>
 <span class="sd">        &gt;&gt;&gt; term_id in hpo</span>
 <span class="sd">        True</span>
 
-<span class="sd">        &gt;&gt;&gt; seizure = hpo.get_term(&#39;HP:0001250&#39;)</span>
+<span class="sd">        &gt;&gt;&gt; seizure = hpo.get_term('HP:0001250')</span>
 <span class="sd">        &gt;&gt;&gt; seizure in hpo</span>
 <span class="sd">        True</span>
 
-<span class="sd">        :param term_id: a CURIE `str` (e.g. HP:1234567&#39;), a :class:`hpotk.model.TermId` or</span>
+<span class="sd">        :param term_id: a CURIE `str` (e.g. HP:1234567'), a :class:`hpotk.model.TermId` or</span>
 <span class="sd">         an :class:`hpotk.model.Identified` entity that represents a *current* or an *obsolete* term.</span>
 <span class="sd">        :return: `True` if the term is in the ontology and `False` otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_term</span><span class="p">(</span><span class="n">term_id</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
 
     <span class="nd">@abc</span><span class="o">.</span><span class="n">abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the number of the primary (non-obsolete) terms in the ontology.</span>
 
 <span class="sd">        .. testsetup::</span>
 
 <span class="sd">        &gt;&gt;&gt; import os, hpotk</span>
-<span class="sd">        &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join(&#39;docs&#39;, &#39;data&#39;, &#39;hp.toy.json&#39;))</span>
+<span class="sd">        &gt;&gt;&gt; hpo = hpotk.load_minimal_ontology(os.path.join('docs', 'data', 'hp.toy.json'))</span>
 
 <span class="sd">        &gt;&gt;&gt; len(hpo)</span>
 <span class="sd">        393</span>
 
 <span class="sd">        :return: the number of primary terms</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
 
@@ -251,11 +251,11 @@
 <div class="viewcode-block" id="Ontology">
 <a class="viewcode-back" href="../../../apidocs/hpotk.ontology.html#hpotk.Ontology">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Ontology</span><span class="p">(</span><span class="n">MinimalOntology</span><span class="p">[</span><span class="n">ID</span><span class="p">,</span> <span class="n">TERM</span><span class="p">],</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">abc</span><span class="o">.</span><span class="n">ABCMeta</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    An ontology with all information available for terms.</span>
 
 <span class="sd">    The terms `Ontology` are instances of :class:`hpotk.model.Term`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">pass</span></div>
 

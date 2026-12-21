@@ -103,17 +103,17 @@ and here we show how to load the HPO annotation file.</p>
 to the annotations version, although a more recent HPO version should generally work as well.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">hpotk</span>
 
-<span class="gp">&gt;&gt;&gt; </span><span class="n">base_url</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2023-10-09/&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span> <span class="o">=</span> <span class="n">hpotk</span><span class="o">.</span><span class="n">load_minimal_ontology</span><span class="p">(</span><span class="n">base_url</span> <span class="o">+</span> <span class="s1">&#39;hp.json&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">base_url</span> <span class="o">=</span> <span class="s1">'https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2023-10-09/'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span> <span class="o">=</span> <span class="n">hpotk</span><span class="o">.</span><span class="n">load_minimal_ontology</span><span class="p">(</span><span class="n">base_url</span> <span class="o">+</span> <span class="s1">'hp.json'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Now, we can load a the annotation file.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">hpotk.annotations.load.hpoa</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleHpoaDiseaseLoader</span>
 
 <span class="gp">&gt;&gt;&gt; </span><span class="n">loader</span> <span class="o">=</span> <span class="n">SimpleHpoaDiseaseLoader</span><span class="p">(</span><span class="n">hpo</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">diseases</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">base_url</span> <span class="o">+</span> <span class="s1">&#39;phenotype.hpoa&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">diseases</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">base_url</span> <span class="o">+</span> <span class="s1">'phenotype.hpoa'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">diseases</span><span class="o">.</span><span class="n">version</span>
-<span class="go">&#39;2023-10-09&#39;</span>
+<span class="go">'2023-10-09'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">diseases</span><span class="p">)</span>
 <span class="go">12468</span>
 </pre></div>
@@ -125,15 +125,15 @@ to the annotations version, although a more recent HPO version should generally 
 </pre></div>
 </div>
 <p>or we can get a disease for a given identifier:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">disease</span> <span class="o">=</span> <span class="n">diseases</span><span class="p">[</span><span class="s1">&#39;OMIM:256000&#39;</span><span class="p">]</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">disease</span> <span class="o">=</span> <span class="n">diseases</span><span class="p">[</span><span class="s1">'OMIM:256000'</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">disease</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;Leigh syndrome&#39;</span>
+<span class="go">'Leigh syndrome'</span>
 </pre></div>
 </div>
 <p>The identifier can be a CURIE <cite>str</cite> (above) or a <a class="reference internal" href="../apidocs/hpotk.model.html#hpotk.model.TermId" title="hpotk.model.TermId"><code class="xref py py-class docutils literal notranslate"><span class="pre">hpotk.model.TermId</span></code></a>:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">disease</span> <span class="o">=</span> <span class="n">diseases</span><span class="p">[</span><span class="n">hpotk</span><span class="o">.</span><span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s1">&#39;OMIM:256000&#39;</span><span class="p">)]</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">disease</span> <span class="o">=</span> <span class="n">diseases</span><span class="p">[</span><span class="n">hpotk</span><span class="o">.</span><span class="n">TermId</span><span class="o">.</span><span class="n">from_curie</span><span class="p">(</span><span class="s1">'OMIM:256000'</span><span class="p">)]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">disease</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;Leigh syndrome&#39;</span>
+<span class="go">'Leigh syndrome'</span>
 </pre></div>
 </div>
 </section>
@@ -143,9 +143,9 @@ to the annotations version, although a more recent HPO version should generally 
 data class with a limited functionality on top of just providing the data. Let’s check out the available attributes.</p>
 <p>We can access the identifier and name of the disease:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">disease</span><span class="o">.</span><span class="n">identifier</span><span class="p">)</span>
-<span class="go">&#39;OMIM:256000&#39;</span>
+<span class="go">'OMIM:256000'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">disease</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;Leigh syndrome&#39;</span>
+<span class="go">'Leigh syndrome'</span>
 </pre></div>
 </div>
 <p>We can access the phenotype annotations of the disease. In case of <cite>Leigh disease</cite> there are <cite>30</cite> annotations:</p>
@@ -156,9 +156,9 @@ data class with a limited functionality on top of just providing the data. Let�
 <p>Let’s examine the first annotation in greater detail:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">disease</span><span class="o">.</span><span class="n">annotations</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">identifier</span><span class="p">)</span>
-<span class="go">&#39;HP:0000486&#39;</span>
+<span class="go">'HP:0000486'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span><span class="o">.</span><span class="n">get_term_name</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="go">&#39;Strabismus&#39;</span>
+<span class="go">'Strabismus'</span>
 </pre></div>
 </div>
 <div class="admonition seealso">

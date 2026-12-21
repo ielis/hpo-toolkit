@@ -111,12 +111,12 @@ such as natural language processing applications.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">hpotk</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">store</span> <span class="o">=</span> <span class="n">hpotk</span><span class="o">.</span><span class="n">configure_ontology_store</span><span class="p">()</span>
 
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">load_minimal_hpo</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s1">&#39;v2023-10-09&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">load_minimal_hpo</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s1">'v2023-10-09'</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>We can check the HPO version:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span><span class="o">.</span><span class="n">version</span>
-<span class="go">&#39;2023-10-09&#39;</span>
+<span class="go">'2023-10-09'</span>
 </pre></div>
 </div>
 <p>check that the release has <em>17,664</em> terms:</p>
@@ -125,14 +125,14 @@ such as natural language processing applications.</p>
 </pre></div>
 </div>
 <p>check that <cite>HP:0001250</cite> is/was a valid term id:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">&#39;HP:0001250&#39;</span> <span class="ow">in</span> <span class="n">hpo</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'HP:0001250'</span> <span class="ow">in</span> <span class="n">hpo</span>
 <span class="go">True</span>
 </pre></div>
 </div>
 <p>check that <cite>HP:0001250</cite> in fact represents <em>Seizure</em>:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">seizure</span> <span class="o">=</span> <span class="n">hpo</span><span class="o">.</span><span class="n">get_term</span><span class="p">(</span><span class="s1">&#39;HP:0001250&#39;</span><span class="p">)</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">seizure</span> <span class="o">=</span> <span class="n">hpo</span><span class="o">.</span><span class="n">get_term</span><span class="p">(</span><span class="s1">'HP:0001250'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">seizure</span><span class="o">.</span><span class="n">name</span>
-<span class="go">&#39;Seizure&#39;</span>
+<span class="go">'Seizure'</span>
 </pre></div>
 </div>
 <p>or print the names of its children in alphabetical order:</p>
@@ -165,21 +165,21 @@ we use <code class="xref py py-class docutils literal notranslate"><span class="
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">hpotk</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">store</span> <span class="o">=</span> <span class="n">hpotk</span><span class="o">.</span><span class="n">configure_ontology_store</span><span class="p">()</span>
 
-<span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">load_hpo</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s1">&#39;v2023-10-09&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">load_hpo</span><span class="p">(</span><span class="n">release</span><span class="o">=</span><span class="s1">'v2023-10-09'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">hpo</span><span class="o">.</span><span class="n">version</span>
-<span class="go">&#39;2023-10-09&#39;</span>
+<span class="go">'2023-10-09'</span>
 </pre></div>
 </div>
 <p>Same as above, the ontology store will check the local cache for the ontology data file of the requested release
 and fetch the file from HPO release page if missing. Then, the file is parsed into <a class="reference internal" href="../apidocs/hpotk.ontology.html#hpotk.ontology.Ontology" title="hpotk.ontology.Ontology"><code class="xref py py-class docutils literal notranslate"><span class="pre">hpotk.ontology.Ontology</span></code></a>,
 where the ontology terms are represented as <a class="reference internal" href="../apidocs/hpotk.model.html#hpotk.model.Term" title="hpotk.model.Term"><code class="xref py py-class docutils literal notranslate"><span class="pre">hpotk.model.Term</span></code></a>.</p>
 <p>Thanks to the additional metadata present in a <cite>Term</cite>, we can also access the definition of the <em>Seizure</em>:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">seizure</span> <span class="o">=</span> <span class="n">hpo</span><span class="o">.</span><span class="n">get_term</span><span class="p">(</span><span class="s1">&#39;HP:0001250&#39;</span><span class="p">)</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">seizure</span> <span class="o">=</span> <span class="n">hpo</span><span class="o">.</span><span class="n">get_term</span><span class="p">(</span><span class="s1">'HP:0001250'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">definition</span> <span class="o">=</span> <span class="n">seizure</span><span class="o">.</span><span class="n">definition</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">definition</span><span class="o">.</span><span class="n">definition</span>
-<span class="go">&#39;A seizure is an intermittent abnormality of nervous system physiology characterised by a transient occurrence of signs and/or symptoms due to abnormal excessive or synchronous neuronal activity in the brain.&#39;</span>
+<span class="go">'A seizure is an intermittent abnormality of nervous system physiology characterised by a transient occurrence of signs and/or symptoms due to abnormal excessive or synchronous neuronal activity in the brain.'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">definition</span><span class="o">.</span><span class="n">xrefs</span>
-<span class="go">(&#39;https://orcid.org/0000-0002-0736-9199&#39;, &#39;PMID:15816939&#39;)</span>
+<span class="go">('https://orcid.org/0000-0002-0736-9199', 'PMID:15816939')</span>
 </pre></div>
 </div>
 <p>or its synonyms:</p>
