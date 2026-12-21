@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>hpotk.annotations.load.hpoa._impl &mdash; hpo-toolkit 0.8.1 documentation</title>
+  <title>hpotk.annotations.load.hpoa._impl &mdash; hpo-toolkit 0.9.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
@@ -14,7 +14,7 @@
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=ec16d22d"></script>
+      <script src="../../../../../_static/documentation_options.js?v=39bb1c6d"></script>
       <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -301,7 +301,9 @@
         <span class="n">hpo_match</span> <span class="o">=</span> <span class="n">HPO_PATTERN</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">frequency</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">hpo_match</span><span class="p">:</span>
             <span class="n">hpo_frequency</span> <span class="o">=</span> <span class="n">parse_hpo_frequency</span><span class="p">(</span><span class="n">frequency</span><span class="p">)</span>
-            <span class="n">numerator</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">is_negated</span> <span class="k">else</span> <span class="nb">round</span><span class="p">(</span><span class="n">hpo_frequency</span><span class="o">.</span><span class="n">frequency</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cohort_size</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">hpo_frequency</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown HPO frequency `</span><span class="si">{</span><span class="n">frequency</span><span class="si">}</span><span class="s2">`"</span><span class="p">)</span>
+            <span class="n">numerator</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">is_negated</span> <span class="k">else</span> <span class="n">hpo_frequency</span><span class="o">.</span><span class="n">compute_numerator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_cohort_size</span><span class="p">)</span>
             <span class="n">denominator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cohort_size</span>
             <span class="k">return</span> <span class="n">numerator</span><span class="p">,</span> <span class="n">denominator</span>
 
@@ -328,6 +330,9 @@
         <span class="k">if</span> <span class="n">percentage_match</span><span class="p">:</span>
             <span class="n">percentage</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">percentage_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s2">"value"</span><span class="p">))</span>
             <span class="n">numerator</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">percentage</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cohort_size</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">percentage</span> <span class="o">&gt;=</span> <span class="mf">1.0</span><span class="p">:</span>
+                <span class="c1"># Prevent treating very rare events (1-4%) as excluded due to rounding issues.</span>
+                <span class="n">numerator</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">numerator</span><span class="p">)</span>
             <span class="n">denominator</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cohort_size</span>
             <span class="k">return</span> <span class="n">numerator</span><span class="p">,</span> <span class="n">denominator</span>
 
@@ -456,7 +461,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2025, Daniel Danis.</p>
+    <p>&#169; Copyright 2026, Daniel Danis.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
