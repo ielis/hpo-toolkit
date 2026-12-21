@@ -219,7 +219,9 @@ class SimpleHpoaDiseaseLoader(HpoDiseaseLoader):
         hpo_match = HPO_PATTERN.match(frequency)
         if hpo_match:
             hpo_frequency = parse_hpo_frequency(frequency)
-            numerator = 0 if is_negated else round(hpo_frequency.frequency * self._cohort_size)
+            if hpo_frequency is None:
+                raise ValueError(f"Unknown HPO frequency `{frequency}`")
+            numerator = 0 if is_negated else hpo_frequency.compute_numerator(self._cohort_size)
             denominator = self._cohort_size
             return numerator, denominator
 
@@ -246,6 +248,9 @@ class SimpleHpoaDiseaseLoader(HpoDiseaseLoader):
         if percentage_match:
             percentage = float(percentage_match.group("value"))
             numerator = round(percentage * self._cohort_size / 100)
+            if percentage >= 1.0:
+                # Prevent treating very rare events (1-4%) as excluded due to rounding issues.
+                numerator = max(1, numerator)
             denominator = self._cohort_size
             return numerator, denominator
 
