@@ -1,6 +1,19 @@
 import typing
 
-from hpotk.model import Identified, TermId, CURIE_OR_TERM_ID
+from hpotk.model import CURIE_OR_TERM_ID, Identified, TermId
+
+# Children of Frequency `HP:0040279`.
+FREQUENCY: TermId = TermId.from_curie("HP:0040279")
+
+EXCLUDED: TermId = TermId.from_curie("HP:0040285")
+VERY_RARE: TermId = TermId.from_curie("HP:0040284")
+OCCASIONAL: TermId = TermId.from_curie("HP:0040283")
+FREQUENT: TermId = TermId.from_curie("HP:0040282")
+VERY_FREQUENT: TermId = TermId.from_curie("HP:0040281")
+OBLIGATE: TermId = TermId.from_curie("HP:0040280")
+
+
+_FREQ_TERM_IDS = (EXCLUDED, VERY_RARE, OCCASIONAL, FREQUENT, VERY_FREQUENT, OBLIGATE)
 
 
 class HpoFrequency(Identified):
@@ -10,6 +23,8 @@ class HpoFrequency(Identified):
         lower_bound: float,
         upper_bound: float,
     ):
+        if not any(identifier == freq for freq in _FREQ_TERM_IDS):
+            raise ValueError("Unknown frequency identifier")
         self._id = identifier
         self._lower = lower_bound
         self._upper = upper_bound
@@ -30,6 +45,25 @@ class HpoFrequency(Identified):
     def frequency(self) -> float:
         return (self._lower + self._upper) / 2
 
+    def compute_numerator(
+        self,
+        cohort_size: int,
+    ) -> int:
+        """
+        Compute the numerator (n) of the n/m ratio for a cohort of a particular size for this frequency.
+        """
+        if cohort_size <= 0:
+            raise ValueError("Cohort size must be positive")
+
+        freq = round(self.frequency * cohort_size)
+        match self.identifier.id:
+            case OBLIGATE.id | VERY_FREQUENT.id | FREQUENT.id | OCCASIONAL.id | EXCLUDED.id:
+                return freq
+            case VERY_RARE.id:
+                return max(1, freq)
+            case _:
+                raise ValueError("Unexpected frequency")
+
     def __eq__(self, other):
         return (
             isinstance(other, HpoFrequency)
@@ -47,17 +81,6 @@ class HpoFrequency(Identified):
 
     def __repr__(self):
         return str(self)
-
-
-# Children of Frequency `HP:0040279`.
-FREQUENCY: TermId = TermId.from_curie("HP:0040279")
-
-EXCLUDED: TermId = TermId.from_curie("HP:0040285")
-VERY_RARE: TermId = TermId.from_curie("HP:0040284")
-OCCASIONAL: TermId = TermId.from_curie("HP:0040283")
-FREQUENT: TermId = TermId.from_curie("HP:0040282")
-VERY_FREQUENT: TermId = TermId.from_curie("HP:0040281")
-OBLIGATE: TermId = TermId.from_curie("HP:0040280")
 
 
 _frequencies = (
